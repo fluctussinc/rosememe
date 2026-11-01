@@ -60,7 +60,7 @@ Please follow the steps in order if you're doing this from the very beginning:
 ### 2.1 Download what you need
 
 1. **Custom recovery** — download the recovery image (`.img`) that matches your ROM's Android version:
-   - For A16 (Android 16) or higher: `[TODO: add recovery link]`
+   - For A16 (Android 16) or higher: Here is a a16 compatible recovery <https://sharebin.eu/files/ppxl.img>
 2. **Platform tools** (adb & fastboot) — download from <https://developer.android.com/tools/releases/platform-tools>, then extract the zip to a folder you can easily find.
 
 ### 2.2 Open a terminal inside the platform-tools folder
