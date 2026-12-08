@@ -1,6 +1,6 @@
 # Redmi Note 10S / POCO M5s (rosemary) — Custom ROM Guide
 
-A step-by-step guide to installing a custom ROM on the **Redmi Note 10S / POCO M5s** (codename: **rosemary**) — from unlocking the bootloader all the way to booting your new ROM.
+A step-by-step guide to installing a custom ROM on the **Redmi Note 10S / POCO M5s** (codename: **rosemary, secret, maltose**) — from unlocking the bootloader all the way to booting your new ROM.
 
 > **Follow the steps in order** if you're starting from the very beginning:
 > **Unlock bootloader → Flash custom recovery → Flash custom ROM**
@@ -23,16 +23,6 @@ A step-by-step guide to installing a custom ROM on the **Redmi Note 10S / POCO M
 ## Device overview
 
 The Redmi Note 10S is built around a MediaTek Helio G95 processor and a 6.43-inch FHD+ Super AMOLED display. Published Xiaomi specifications include a 5,000 mAh (typical) battery, 33 W charging, and a 64 MP + 8 MP + 2 MP + 2 MP rear camera array. Memory and storage configurations vary by market.
-
-| Specification | Details |
-| --- | --- |
-| Processor | MediaTek Helio G95; ARM Mali-G76 MC4 GPU |
-| Display | 6.43-inch Super AMOLED, 2400 × 1080 |
-| Rear cameras | 64 MP main, 8 MP ultra-wide, 2 MP macro, 2 MP depth |
-| Front camera | 13 MP |
-| Battery | 5,000 mAh typical |
-| Charging | 33 W wired fast charging |
-| Memory / storage options | 6 GB + 64 GB, 6 GB + 128 GB, or 8 GB + 128 GB (market dependent) |
 
 ## Requirements
 
@@ -187,32 +177,17 @@ adb sideload rom_name.zip
 - Phone specifications above are based on Xiaomi's published product specifications. Actual configuration and included accessories can vary by region.
 - Rooting and module installation can affect device security, warranty, and system stability. Keep a recovery path and backups appropriate to your setup.
 
+## Where do I find roms?
+
+- Try searching on google for official builds, here is one [Halcyon](https://get.hlcyn.org/builds/rosemary).
+- Telegram for unofficial builds, here is a *known* telegram channel for custom roms [link](https://t.me/RedmiNote10SIDUpdate), proceed at your own risk. 
+- Please note I only list sources which I've used myself and I am NOT responsible for bricked devices, dead sd cards, viruses, or any damages to your device.
+
 ## Play Integrity fix
 
-> ⚠️ **READ THIS BEFORE COMPLAINING ABOUT PLAY INTEGRITY** ⚠️
-
-On **October 14**, the custom ROM community noticed that every device **without Remote Key Provisioning** running a custom ROM only had **BASIC_INTEGRITY** when checking Play Integrity status.
-
-- It is **not** a keybox issue, modules issue, or skill issue. Google actually did something on their side, and we are still trying to figure it out.
-- It looks like they're checking more than just the device fingerprint or bootloader status — but don't worry, it already happened before, and the community found a way to fix it.
-- So **please don't complain about Play Integrity** — it cannot be fixed right now.
-
-**Important:** I highly suggest you do **not** wipe your data, or uninstall/clear WhatsApp or banking app data — they will probably not work anymore when you try to log in. Just wait until there's a fix for this.
-
-### The latest known fix
-
-For a Play Integrity fix with a **hardware-attested keybox**, you basically need to select devices with a `DEVICE_INITIAL_SDK_INT` value of **32–35**. A value of **36** only works if you use an **RKP-attested keybox**.
-
-For custom ROMs, you have two options:
-
-1. Turn off the built-in keybox and pif spoof, then:
-   - Install **teesimulator** — use a hardware-attested keybox and additional extra configs.
-   - Install **pif-inject** — enable the first three toggles and use `DEVICE_INITIAL_SDK_INT=32` (Pixel 6a).
-2. Wait for your custom ROM devs to adapt the current methods and do it for you (like option 1) — meanwhile, you can try loading a **Pixel 6a fingerprint** config file and load the keybox as usual.
-
-Basically, the **Pixel 6a fingerprint is your savior** for custom ROMs.
-
-Reference: <https://t.me/ksunext/1180>
+- Never use unspoofed kernelSU or magisk it is easily detected!
+- Use always strong module and required dependencies to achieve play integrity
+- You might need to open play store > profile icon > settings > about > check for certification, in order to obtain play integrity
 
 ## If this guide helped
 
